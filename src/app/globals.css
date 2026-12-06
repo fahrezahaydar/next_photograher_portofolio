@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink-03: #070708;
+  --color-ink-06: #0e0e10;
+  --color-ink-12: #1c1c21;
+  --color-ink-20: #2f2f37;
+  --color-grey-50: #797c86;
+  --color-grey-70: #afb0b6;
+  --color-purple-55: #4a2ced;
+  --color-purple-60: #5e43ef;
+  --color-star: #ffce22;
+
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1440px;
+  --breakpoint-3xl: 1920px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-ink-03);
+    color: white;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-purple-55);
+    color: white;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-purple-55);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+
+  @media (min-width: 768px) {
+    .shell {
+      padding-inline: 32px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .shell {
+      padding-inline: 40px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .shell {
+      padding-inline: 64px;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    .shell {
+      padding-inline: 80px;
+    }
+  }
+
+  @media (min-width: 1920px) {
+    .shell {
+      padding-inline: 162px;
+    }
+  }
+}
